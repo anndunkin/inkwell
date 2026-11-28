@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased]
+
+### Security
+- Added targeted overrides for Electron Builder's `minimatch` chain, Tailwind's `postcss-selector-parser` chain, and Drizzle Kit's retired ESM loader (aliased to `tsx`); kept the existing `keyv` and `cacheable-request` pins.
+
+### Changed
+- Refreshed the outdated React/UI dependencies with in-range patch and minor updates.
+- Updated build and release workflows to Node.js 22 to match the Electron toolchain's declared runtime.
+
+### Validation
+- `npm audit` reports zero vulnerabilities; all 53 tests, the TypeScript check, and production build pass.
+
 ## [1.3.2] - 2026-11-26
 
 ### Added
