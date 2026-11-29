@@ -1,6 +1,6 @@
 {
   "name": "inkwell",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "description": "Desktop app for tracking writing ideas, projects, and deadlines.",
   "author": "Ann Dunkin",
   "license": "MIT",
@@ -136,6 +136,7 @@
         }
       ],
       "icon": "assets/icon.ico",
+      "signAndEditExecutable": true,
       "requestedExecutionLevel": "requireAdministrator",
       "forceCodeSigning": false
     },
