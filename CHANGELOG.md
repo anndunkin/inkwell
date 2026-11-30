@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## [1.3.4] - 2026-11-29
+
+### Changed
+- Updated `@hookform/resolvers` to 7.0.10, `lucide-react` to 1.84.0, and `recharts` to 3.11.3.
+- Pinned GitHub Actions to verified release commit SHAs.
+
+### Validation
+- The updated lockfile reports zero npm audit vulnerabilities. Windows installer and application checks are configured to run on the pull request.
+
 ## [1.3.3] - 2026-11-29
 
 ### Security
