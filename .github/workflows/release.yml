@@ -26,13 +26,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # Rebuild better-sqlite3 native module for the Electron ABI.
-      # electron-rebuild targets the Electron version listed in package.json
-      # (currently Electron 28 / Node ABI 120).
-      - name: Rebuild native modules for Electron
-        run: npx electron-rebuild -f -w better-sqlite3
-        shell: pwsh
-
       # Decode the signing certificate only when the secret is present.
       # electron-builder signs when CSC_LINK is set and skips signing otherwise,
       # so absent secrets produce a valid but unsigned installer.
@@ -64,6 +57,19 @@ jobs:
           CSC_KEY_PASSWORD: ${{ secrets.WINDOWS_CERT_PASSWORD }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npx electron-builder --win --x64 --publish never
+
+      - name: Verify packaged SQLite binding
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $source = 'node_modules/better-sqlite3/prebuilds/win32-x64.node'
+          $unpacked = 'release/win-unpacked/resources/app.asar.unpacked'
+          $bindings = @(Get-ChildItem $unpacked -Recurse -Filter '*.node')
+          if ($bindings.Count -ne 1) { throw "Expected one packaged native binding, found $($bindings.Count)" }
+          $expected = (Get-FileHash $source -Algorithm SHA256).Hash
+          $actual = (Get-FileHash $bindings[0].FullName -Algorithm SHA256).Hash
+          if ($expected -ne $actual) { throw 'Packaged SQLite binding differs from the published package' }
+          Write-Host "PASS: packaged SQLite binding matches better-sqlite3 ($actual)"
 
       - name: Prepare release metadata
         id: version

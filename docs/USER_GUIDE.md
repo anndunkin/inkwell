@@ -133,10 +133,9 @@ changes, Inkwell prompts you to **Save**, **Don't Save**, or **Cancel**.
 Ensure the renderer was built (`npm run build`). In development, make sure the Vite
 dev server is running on port 5173 (`npm run dev` starts both automatically).
 
-**"Cannot find module 'better-sqlite3'" or an ABI/NODE_MODULE_VERSION error.**
-The native SQLite module must match the runtime. Run `npm run rebuild` to compile it
-for Electron, or `npm run rebuild:node` to compile it for plain Node (used by unit
-tests). `npm test` and `npm run test:e2e` handle this automatically.
+**"Cannot find module 'better-sqlite3'" or a native module error.**
+Run `npm ci` again with Node.js 22 or later. The package includes one native binary
+that works in both Node.js and Electron, so no rebuild step is needed.
 
 **My changes disappeared.**
 Confirm you saved to the intended file. The file status bar shows the active path;

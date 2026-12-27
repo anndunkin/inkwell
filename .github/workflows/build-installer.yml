@@ -23,12 +23,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Rebuild better-sqlite3 for Electron
-        run: npx electron-rebuild -f -w better-sqlite3
-        shell: pwsh
-
       - name: Type check
         run: npx tsc --noEmit
+
+      - name: Unit tests
+        run: npm test
 
       - name: Build app
         run: npm run build
@@ -39,6 +38,19 @@ jobs:
       - name: Build NSIS installer
         shell: pwsh
         run: npx electron-builder --win --x64 --publish never
+
+      - name: Verify packaged SQLite binding
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $source = 'node_modules/better-sqlite3/prebuilds/win32-x64.node'
+          $unpacked = 'release/win-unpacked/resources/app.asar.unpacked'
+          $bindings = @(Get-ChildItem $unpacked -Recurse -Filter '*.node')
+          if ($bindings.Count -ne 1) { throw "Expected one packaged native binding, found $($bindings.Count)" }
+          $expected = (Get-FileHash $source -Algorithm SHA256).Hash
+          $actual = (Get-FileHash $bindings[0].FullName -Algorithm SHA256).Hash
+          if ($expected -ne $actual) { throw 'Packaged SQLite binding differs from the published package' }
+          Write-Host "PASS: packaged SQLite binding matches better-sqlite3 ($actual)"
 
       - name: Upload installer
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

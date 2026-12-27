@@ -12,14 +12,10 @@
     "dev:electron": "npm run build:electron && wait-on tcp:5173 && electron .",
     "build": "tsx script/build.ts",
     "build:electron": "tsx script/build-electron.ts",
-    "rebuild": "electron-rebuild -f -w better-sqlite3",
-    "rebuild:node": "npm rebuild better-sqlite3",
-    "postinstall": "electron-rebuild -f -w better-sqlite3",
     "check": "tsc --noEmit",
-    "pretest": "npm run rebuild:node",
     "test": "vitest run",
     "test:watch": "vitest",
-    "pretest:e2e": "npm run rebuild && npm run build",
+    "pretest:e2e": "npm run build",
     "test:e2e": "playwright test",
     "dist": "npm run build && electron-builder",
     "db:push": "drizzle-kit push",
@@ -56,7 +52,7 @@
     "@radix-ui/react-toggle-group": "^1.2.1",
     "@radix-ui/react-tooltip": "^1.4.1",
     "@tanstack/react-query": "^5.105.3",
-    "better-sqlite3": "^12.11.1",
+    "better-sqlite3": "^13.2.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
@@ -93,7 +89,7 @@
     "@vitejs/plugin-react": "^6.2.1",
     "concurrently": "^10.0.6",
     "drizzle-kit": "^0.31.11",
-    "electron": "^44.13.3",
+    "electron": "^45.8.2",
     "electron-builder": "^26.18.0",
     "electron-devtools-installer": "^4.0.0",
     "esbuild": "^0.28.2",
@@ -118,15 +114,17 @@
       "dist/renderer/**/*",
       "electron/dist/**/*",
       "assets/icon.ico",
-      "package.json"
+      "package.json",
+      "!node_modules/better-sqlite3/{build,deps,src}"
     ],
     "asar": true,
     "asarUnpack": [
-      "node_modules/better-sqlite3/**/*",
-      "node_modules/bindings/**/*",
-      "node_modules/file-uri-to-path/**/*"
+      "node_modules/better-sqlite3/**/*"
     ],
     "win": {
+      "files": [
+        "!node_modules/better-sqlite3/prebuilds/!(win32-x64.node)"
+      ],
       "target": [
         {
           "target": "nsis",
