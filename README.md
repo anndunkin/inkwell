@@ -123,9 +123,10 @@ its backup) and completing items on Today and checking Schedule.
 Pull requests also run the **Build and test Windows installer** workflow
 (`.github/workflows/build-installer.yml`). It type-checks, runs the E2E suite,
 builds the NSIS installer, silently installs it, launches the installed app to
-confirm the packaged SQLite database opens, and uninstalls it. The installer is
-attached to the run as the `Inkwell-Setup` artifact; the workflow publishes
-nothing. Releases are made separately by pushing a `v*` tag. Not covered:
+confirm the packaged SQLite database opens, and uninstalls it. Manual runs
+attach the installer as the `Inkwell-Setup` artifact, which is kept for 1 day and
+deleted sooner if a newer one replaces it or a release is published; the workflow
+publishes nothing. Releases are made separately by pushing a `v*` tag. Not covered:
 upgrading over an installed copy, repair, and code signing.
 
 ## Architecture
