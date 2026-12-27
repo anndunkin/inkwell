@@ -1,6 +1,6 @@
 # Inkwell — Writing Tracker
 
-**Version 1.3.4**
+**Version 1.3.5**
 
 Inkwell is a local-first desktop app for writers who want to track ideas from a
 spark all the way to publication. Capture ideas, promote them into projects, walk
@@ -40,7 +40,7 @@ Built with Electron, React, Vite, shadcn/ui, and SQLite (better-sqlite3 + Drizzl
 Inkwell ships as a Windows desktop application.
 
 1. Go to [Releases](https://github.com/anndunkin/inkwell/releases).
-2. Download the latest `Inkwell-Setup-1.3.4.exe`.
+2. Download the latest `Inkwell-Setup-1.3.5.exe`.
 3. Run the installer and launch Inkwell from the Start menu.
 
 ## Using Inkwell
@@ -90,11 +90,11 @@ Older versions of Inkwell cannot be relied on to read an upgraded file.
 ```bash
 git clone https://github.com/anndunkin/inkwell.git
 cd inkwell
-npm ci            # install dependencies (runs electron-rebuild via postinstall)
+npm ci            # install dependencies (includes the native SQLite binary)
 ```
 
-> If you switch between running tests (Node ABI) and the app (Electron ABI),
-> re-target the native module with `npm run rebuild:node` / `npm run rebuild`.
+> `better-sqlite3` 13 uses one binary for both Node.js and Electron, so there is
+> nothing to rebuild when switching between tests and the app.
 
 ### Run in development
 ```bash
@@ -110,7 +110,7 @@ npm run dist      # Windows installer via electron-builder (output: release/)
 ## Testing
 
 ```bash
-npm run rebuild:node && npm test          # unit tests (Vitest)
+npm test                                  # unit tests (Vitest)
 xvfb-run --auto-servernum npm run test:e2e # end-to-end tests (Playwright + Electron)
 ```
 
@@ -141,14 +141,16 @@ upgrading over an installed copy, repair, and code signing.
 
 ## Tech Stack
 
-- Electron 43 + electron-builder 26
+- Electron 45 + electron-builder 26
 - React 19 + Vite 8 + TypeScript 7
 - shadcn/ui (Radix UI) + Tailwind CSS 4
-- better-sqlite3 12 + Drizzle ORM
+- better-sqlite3 13 + Drizzle ORM
 - Vitest 4 (unit) + Playwright (e2e)
 
 ## Version History
 
+- **v1.3.5** (2026-12-27) — Security refresh: Electron 45, better-sqlite3 13, patched build tools and
+  chart/styling dependencies.
 - **v1.3.2** (2026-11-26) — Skip this occurrence for recurring projects.
 - **v1.3.1** (2026-11-26) — Fix: completing a recurring project's deadline no longer leaves
   it showing as open on Today and Schedule.
