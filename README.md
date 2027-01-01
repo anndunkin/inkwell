@@ -120,6 +120,8 @@ cases, path-handling contract, and data-integrity/cascade guarantees — see
 [`docs/SECURITY.md`](docs/SECURITY.md)). E2E tests drive the built Electron app, including upgrading a 1.2.x file (with
 its backup) and completing items on Today and checking Schedule.
 
+The Windows build on GitHub also runs `scripts/upgrade-test.mjs`. It installs the previous release, saves test records in it, then checks that upgrading, repairing and uninstalling all keep them. It runs only on GitHub's Windows machines because it installs and removes the app.
+
 Pull requests also run the **Build and test Windows installer** workflow
 (`.github/workflows/build-installer.yml`). It type-checks, runs the E2E suite,
 builds the NSIS installer, silently installs it, launches the installed app to

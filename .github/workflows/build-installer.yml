@@ -93,6 +93,14 @@ jobs:
           if (Test-Path 'C:\InkwellTest\Inkwell.exe') { throw 'Inkwell.exe still present after uninstall' }
           Write-Host 'Uninstall verified'
 
+      # Installs the previous release, saves records in it, then checks that an
+      # upgrade, a repair and an uninstall keep them.
+      - name: Test upgrading from the previous release
+        run: node scripts/upgrade-test.mjs
+        timeout-minutes: 15
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       # Runs before a new test installer is uploaded, and after a release is published.
       # Only workflow artifacts are deleted; installers on GitHub Releases are not touched.
       - name: Delete test installers that are no longer needed
