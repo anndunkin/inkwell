@@ -72,6 +72,14 @@ jobs:
           if ($expected -ne $actual) { throw 'Packaged SQLite binding differs from the published package' }
           Write-Host "PASS: packaged SQLite binding matches better-sqlite3 ($actual)"
 
+      # Installs the previous release, saves records in it, then checks that an
+      # upgrade, a repair and an uninstall keep them.
+      - name: Test upgrading from the previous release
+        run: node scripts/upgrade-test.mjs
+        timeout-minutes: 15
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Prepare release metadata
         id: version
         shell: bash
