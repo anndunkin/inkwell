@@ -1,6 +1,6 @@
 # Inkwell — Writing Tracker
 
-**Version 1.3.5**
+**Version 1.3.6**
 
 Inkwell is a local-first desktop app for writers who want to track ideas from a
 spark all the way to publication. Capture ideas, promote them into projects, walk
@@ -40,7 +40,7 @@ Built with Electron, React, Vite, shadcn/ui, and SQLite (better-sqlite3 + Drizzl
 Inkwell ships as a Windows desktop application.
 
 1. Go to [Releases](https://github.com/anndunkin/inkwell/releases).
-2. Download the latest `Inkwell-Setup-1.3.5.exe`.
+2. Download the latest `Inkwell-Setup-1.3.6.exe`.
 3. Run the installer and launch Inkwell from the Start menu.
 
 ## Using Inkwell
@@ -150,6 +150,7 @@ upgrading over an installed copy, repair, and code signing.
 
 ## Version History
 
+- **v1.3.6** (2027-01-01) — Security update: Electron 45.8.3 and patched build tools. No feature changes.
 - **v1.3.5** (2026-12-27) — Security refresh: Electron 45, better-sqlite3 13, patched build tools and
   chart/styling dependencies.
 - **v1.3.2** (2026-11-26) — Skip this occurrence for recurring projects.
