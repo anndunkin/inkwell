@@ -5,6 +5,7 @@
 ### CI
 - The Windows build now installs the previous release, saves test records in it, upgrades, and checks that the records are unchanged. It repeats the check after a repair and after an uninstall.
 - Updated build and test tools: `@playwright/test` 1.66.1, `@tailwindcss/vite` 4.3.5, `@types/node` 26.6.12, `@types/react` 19.3.4, `@vitejs/plugin-react` 6.4.0, `concurrently` 10.1.0, `tailwindcss` 4.3.5, `tsx` 4.23.18 and `typescript` 7.1.2.
+- Updated build and test tools to new major versions: `vitest` 5.1.2. No app code changed.
 
 ## [1.3.6] - 2027-01-01
 
